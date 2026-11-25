@@ -1,0 +1,48 @@
+---
+import '../theme/global.css';
+import { site } from '../site.config';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const full = title === 'Home' ? site.name : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
+---
+<!doctype html>
+<html lang="en-GB" data-theme={site.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap bar">
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        {site.nav.map((n) => <a href={href(n.page)} aria-current={href(n.page) === current ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap foot muted">
+      <p>{site.name} · {site.contact.location} · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · {site.contact.phone}</p>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  .bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); justify-content: space-between; align-items: center; padding-block: var(--space-2); }
+  .brand { font: 600 1.4rem var(--font-heading); text-decoration: none; color: var(--text); }
+  .bar nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .bar nav a { color: var(--text); text-decoration: none; padding-block: .4rem; }
+  .bar nav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+  .foot { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+</style>

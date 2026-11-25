@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import RichText from '../components/sections/RichText.astro';
+import ServiceCards from '../components/sections/ServiceCards.astro';
+import PriceList from '../components/sections/PriceList.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Contact from '../components/sections/Contact.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id === 'index' ? undefined : page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, description, sections } = page.data;
+---
+<Base title={title} description={description}>
+  {sections.map((s) => {
+    switch (s.type) {
+      case 'hero': return <Hero {...s} />;
+      case 'richText': return <RichText {...s}><Content /></RichText>;
+      case 'serviceCards': return <ServiceCards {...s} />;
+      case 'priceList': return <PriceList {...s} />;
+      case 'gallery': return <Gallery {...s} />;
+      case 'contact': return <Contact {...s} />;
+    }
+  })}
+</Base>

@@ -1,0 +1,8 @@
+[
+  { "id": "reiki", "label": "Reiki", "price": 45, "duration": "90 minutes" },
+  { "id": "crystal-chakra", "label": "Crystal Therapy and Chakra Balancing", "price": 45, "duration": "90 minutes" },
+  { "id": "intro", "label": "Introduction session", "price": 25, "duration": "30 minutes" },
+  { "id": "eft", "label": "Emotional Freedom Technique (EFT)", "price": 50, "duration": "60 minutes" },
+  { "id": "distance-reiki", "label": "Distance Reiki", "price": 40, "duration": "60 minutes" },
+  { "id": "eft-online", "label": "EFT online", "price": 50, "duration": "60 minutes" }
+]

@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { site, type ImageName } from '../site.config';
+interface Props { name: ImageName; widths?: number[]; sizes?: string; loading?: 'eager' | 'lazy' }
+const { name, widths = [480, 800, 1200], sizes = '(min-width: 68rem) 68rem, 100vw', loading = 'lazy' } = Astro.props;
+const { file, alt } = site.images[name];
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{jpg,jpeg,png,webp}', { eager: true });
+const img = all[`../assets/images/${file}`]?.default;
+if (!img) throw new Error(`Image "${name}" -> src/assets/images/${file} not found`);
+---
+<Image src={img} alt={alt} widths={widths} sizes={sizes} loading={loading} />

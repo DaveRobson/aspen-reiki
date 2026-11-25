@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import Image from '../Image.astro';
+const { heading, intro } = Astro.props;
+const items = (await getCollection('therapies')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: (await render(i)).Content })));
+---
+<section class="section"><div class="wrap">
+  <h2>{heading}</h2>
+  {intro && <p class="muted prose">{intro}</p>}
+  <div class="grid">
+    {rendered.map(({ data, Content }) => (
+      <article class="card">
+        {data.image && <Image name={data.image} sizes="(min-width: 40rem) 20rem, 100vw" />}
+        <h3>{data.title}</h3>
+        <p><strong>{data.summary}</strong></p>
+        <Content />
+      </article>
+    ))}
+  </div>
+</div></section>

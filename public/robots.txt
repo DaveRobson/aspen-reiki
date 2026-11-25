@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.aspenreiki.co.uk/sitemap-index.xml

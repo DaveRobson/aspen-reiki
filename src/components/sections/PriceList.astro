@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+const { heading, note } = Astro.props;
+const prices = await getCollection('prices');
+const gbp = (n: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+---
+<section class="section"><div class="wrap">
+  <h2>{heading}</h2>
+  {note && <p class="muted prose">{note}</p>}
+  <ul class="prices">
+    {prices.map(({ data }) => (
+      <li class="card"><span><strong>{data.label}</strong><br /><span class="muted">{data.duration}{data.note && ` · ${data.note}`}</span></span><span class="amount">{gbp(data.price)}</span></li>
+    ))}
+  </ul>
+</div></section>
+<style>
+  .prices { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); max-width: 44rem; }
+  .prices li { display: flex; justify-content: space-between; gap: var(--space-3); align-items: baseline; }
+  .amount { font: 600 1.4rem var(--font-heading); }
+</style>

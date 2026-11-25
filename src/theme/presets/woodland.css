@@ -1,0 +1,8 @@
+/* A: Woodland — warm cream and forest green */
+:root[data-theme='woodland'] {
+  --bg: #f6f0e3; --surface: #fbf8f0; --text: #2a2a22; --muted: #5d5a4c;
+  --accent: #2f5d3a; --accent-contrast: #fbf8f0; --line: #ddd3bb;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --hero-overlay: rgba(30, 50, 35, .45);
+}

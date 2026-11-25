@@ -1,0 +1,8 @@
+/* C: Golden hour — dark moss with aspen-yellow accents */
+:root[data-theme='golden-hour'] {
+  --bg: #1b2419; --surface: #243021; --text: #efeadb; --muted: #b9b9a3;
+  --accent: #e8c547; --accent-contrast: #1b2419; --line: #3a4836;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --hero-overlay: rgba(15, 22, 14, .5);
+}

@@ -1,0 +1,22 @@
+@import './tokens.css';
+@import './presets/woodland.css';
+@import './presets/quiet-light.css';
+@import './presets/golden-hour.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 var(--space-2); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 var(--space-2); }
+a { color: var(--accent); text-underline-offset: .2em; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--space-3); }
+.section { padding-block: var(--space-5); }
+.prose { max-width: var(--measure); }
+.muted { color: var(--muted); }
+.button { display: inline-block; padding: .8rem 1.4rem; border-radius: var(--radius); background: var(--accent); color: var(--accent-contrast); text-decoration: none; font-weight: 600; }
+.button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); }
+.card img { border-radius: calc(var(--radius) - 4px); margin-bottom: var(--space-2); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: var(--space-2); top: var(--space-2); background: var(--surface); padding: .5rem 1rem; z-index: 10; }

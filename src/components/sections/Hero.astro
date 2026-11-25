@@ -1,0 +1,19 @@
+---
+import Image from '../Image.astro';
+const { headline, subhead, image, cta } = Astro.props;
+---
+<section class="hero">
+  {image && <div class="bg"><Image name={image} loading="eager" sizes="100vw" widths={[800, 1400, 2000]} /></div>}
+  <div class="wrap inner">
+    <h1>{headline}</h1>
+    {subhead && <p class="sub">{subhead}</p>}
+    {cta && <a class="button" href={cta.href}>{cta.label}</a>}
+  </div>
+</section>
+<style>
+  .hero { position: relative; min-height: 70vh; display: grid; align-items: end; color: #fff; isolation: isolate; }
+  .bg, .bg :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: var(--hero-overlay); z-index: -1; }
+  .inner { padding-block: var(--space-6) var(--space-5); }
+  .sub { font-size: 1.25rem; max-width: 40ch; margin: 0 0 var(--space-3); }
+</style>

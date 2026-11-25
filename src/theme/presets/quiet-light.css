@@ -1,0 +1,9 @@
+/* B: Quiet light — airy, minimal */
+:root[data-theme='quiet-light'] {
+  --bg: #ffffff; --surface: #f6f7f5; --text: #222624; --muted: #5f6662;
+  --accent: #4a6b5d; --accent-contrast: #ffffff; --line: #e3e6e2;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --hero-overlay: rgba(255, 255, 255, .35);
+  --radius: 4px;
+}

@@ -1,0 +1,8 @@
+---
+import Image from '../Image.astro';
+const { heading, images } = Astro.props;
+---
+<section class="section"><div class="wrap">
+  {heading && <h2>{heading}</h2>}
+  <div class="grid">{images.map((name: any) => <Image name={name} sizes="(min-width: 40rem) 20rem, 100vw" />)}</div>
+</div></section>
