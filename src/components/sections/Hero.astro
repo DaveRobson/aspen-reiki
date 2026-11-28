@@ -1,5 +1,6 @@
 ---
 import Image from '../Image.astro';
+import { withBase } from '../../lib-url';
 const { headline, subhead, image, cta } = Astro.props;
 ---
 <section class="hero">
@@ -7,7 +8,7 @@ const { headline, subhead, image, cta } = Astro.props;
   <div class="wrap inner">
     <h1>{headline}</h1>
     {subhead && <p class="sub">{subhead}</p>}
-    {cta && <a class="button" href={cta.href}>{cta.label}</a>}
+    {cta && <a class="button" href={withBase(cta.href)}>{cta.label}</a>}
   </div>
 </section>
 <style>

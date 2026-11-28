@@ -2,12 +2,14 @@
 import '../theme/global.css';
 import { site } from '../site.config';
 import Image from '../components/Image.astro';
+import { withBase } from '../lib-url';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const full = title === 'Home' ? site.name : `${title} · ${site.name}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const href = (page: string) => withBase(page === 'index' ? '/' : `/${page}`);
 ---
 <!doctype html>
 <html lang="en-GB" data-theme={site.theme}>
@@ -17,8 +19,8 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -28,9 +30,9 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap bar">
-      <a class="brand" href="/"><Image name="logo" widths={[64, 128]} sizes="48px" loading="eager" /><span>{site.name}<small>{site.tagline}</small></span></a>
+      <a class="brand" href={withBase('/')}><Image name="logo" widths={[64, 128]} sizes="48px" loading="eager" /><span>{site.name}<small>{site.tagline}</small></span></a>
       <nav aria-label="Main">
-        {site.nav.map((n) => <a href={href(n.page)} aria-current={href(n.page) === current ? 'page' : undefined}>{n.label}</a>)}
+        {site.nav.map((n) => <a href={href(n.page)} aria-current={(href(n.page).replace(/\/$/, '') || '/') === (current || '/') ? 'page' : undefined}>{n.label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>

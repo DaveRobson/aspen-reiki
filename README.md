@@ -14,7 +14,8 @@ Content, theme and structure are separate. See `AGENTS.md` for where everything 
 - [ ] Replace every `TODO(copy)` with real wording (`npm run check:todos` must pass)
 - [ ] Replace placeholder images in `src/assets/images/` with real photos (same filenames, or update the image map); add Kay's portrait
 - [ ] Choose a theme in `src/site.config.ts`
-- [ ] Repo Settings → Pages → Source: **GitHub Actions**; custom domain `www.aspenreiki.co.uk`; enforce HTTPS
+- [ ] Repo Settings → Pages → Source: **GitHub Actions** (first deploy uses the default `<owner>.github.io/aspen-reiki/` URL)
+- [ ] Custom domain (later): copy `docs/CNAME.for-later` to `public/CNAME`, set the domain in Pages settings, enforce HTTPS. The build picks up the new origin automatically.
 - [ ] At Squarespace DNS, change **only** the website records: `www` CNAME → `<owner>.github.io`, and apex A records → GitHub Pages IPs (see GitHub docs). **Leave MX/TXT (email) records untouched.**
 - [ ] Verify the site over HTTPS and send a test email before cancelling Squarespace
 - [ ] Check the domain renewal price before cancelling the Squarespace plan
