@@ -11,7 +11,7 @@ Static Astro site for Aspen Reiki (Kay), published to GitHub Pages. Pushing to `
 | Phone, email, location, nav, site name | `src/site.config.ts` |
 | Look and feel | `theme` in `src/site.config.ts` (`aspen` is the current default and matches the original site; also `woodland`, `quiet-light`, `golden-hour`); colours and fonts in `src/theme/presets/` |
 | A photo | add file to `src/assets/images/`, then update `images` in `src/site.config.ts` (alt text is required) |
-| Contact form | `form.endpoint` in `src/site.config.ts` (empty = no form) |
+| Contact page | email, phone and location come from `contact` in `src/site.config.ts` (there is no contact form; email is a mailto link) |
 
 ## Never change
 `.github/`, `public/CNAME`, `astro.config.mjs`, `package.json`, the keys (not values) in `src/site.config.ts`, `src/content.config.ts`, and anything to do with DNS or email. If a request needs one of these, stop and tell the user to contact David.

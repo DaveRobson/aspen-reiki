@@ -27,9 +27,6 @@ export const site = {
     { label: 'Contact', page: 'contact' },
   ],
 
-  /** Optional contact form (Formspree / Web3Forms). Leave endpoint empty to hide the form. */
-  form: { endpoint: '' },
-
   /**
    * Image map: name -> file in src/assets/images. Content refers to images by name,
    * never by path. Alt text lives here so every image has one.
