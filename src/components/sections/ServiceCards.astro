@@ -35,12 +35,19 @@ const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: deta
 {detail && (
   <script is:inline>
     // Open the therapy named in the link (e.g. /therapies#reiki) so "Find out more" lands on its text.
-    function openFromHash() {
-      var el = location.hash && document.getElementById(location.hash.slice(1));
+    function openById(id) {
+      var el = id && document.getElementById(id);
       if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
     }
+    function openFromHash() { openById(decodeURIComponent(location.hash.slice(1))); }
     openFromHash();
     addEventListener('hashchange', openFromHash);
+    addEventListener('pageshow', openFromHash); // back/forward cache
+    // Clicking a link to the section already in the address bar fires no hashchange, so handle clicks too.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname) openById(decodeURIComponent(a.hash.slice(1)));
+    });
   </script>
 )}
 <style>
