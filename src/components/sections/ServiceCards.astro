@@ -1,13 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Image from '../Image.astro';
-const { heading, intro } = Astro.props;
+const { heading, intro, detail } = Astro.props;
 const items = (await getCollection('therapies')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: (await render(i)).Content })));
 ---
 <section class="section"><div class="wrap">
   <h2>{heading}</h2>
   {intro && <p class="muted prose">{intro}</p>}
+  {detail ? (
+    <div class="accordion">
+      {rendered.map(({ data, Content }) => (
+        <details>
+          <summary>{data.detailTitle ?? data.title}</summary>
+          <div class="prose"><Content /></div>
+        </details>
+      ))}
+    </div>
+  ) : (
   <div class="grid">
     {rendered.map(({ data, Content }) => (
       <article class="card" style="text-align:left">
@@ -18,4 +28,15 @@ const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: (awa
       </article>
     ))}
   </div>
+  )}
 </div></section>
+<style>
+  .accordion { max-width: 50rem; margin-inline: var(--prose-mx, 0); text-align: left; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: var(--space-3) 0; font: var(--heading-weight, 600) 1.35rem var(--font-heading); letter-spacing: var(--heading-ls, 0); list-style: none; display: flex; justify-content: space-between; gap: var(--space-2); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.6rem; line-height: 1; }
+  details[open] summary::after { content: '\2212'; }
+  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  details .prose { padding-bottom: var(--space-3); }
+</style>

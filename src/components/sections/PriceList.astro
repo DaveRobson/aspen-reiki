@@ -1,20 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
-const { heading, note } = Astro.props;
-const prices = await getCollection('prices');
+import { withBase } from '../../lib-url';
+const { heading, intro, cta, note } = Astro.props;
+const prices = (await getCollection('prices')).map((p) => p.data).sort((a, b) => a.order - b.order);
+const groups = [...new Set(prices.map((p) => p.group))];
 const gbp = (n: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 ---
 <section class="section"><div class="wrap">
   <h2>{heading}</h2>
+  {intro?.map((line: string) => <h3 class="intro">{line}</h3>)}
+  {cta && <p><a class="button" href={withBase(cta.href)}>{cta.label}</a></p>}
   {note && <p class="muted prose">{note}</p>}
-  <ul class="prices">
-    {prices.map(({ data }) => (
-      <li class="card"><span><strong>{data.label}</strong><br /><span class="muted">{data.duration}{data.note && ` · ${data.note}`}</span></span><span class="amount">{gbp(data.price)}</span></li>
-    ))}
-  </ul>
+  {groups.map((g) => (
+    <div class="group">
+      <h3>{g}</h3>
+      <ul class="prices">
+        {prices.filter((p) => p.group === g).map((p) => (
+          <li class="card"><span><strong>{p.label}</strong><br /><span class="muted">{p.duration}</span>{p.note && <><br /><span class="muted">{p.note}</span></>}</span><span class="amount">{gbp(p.price)}</span></li>
+        ))}
+      </ul>
+    </div>
+  ))}
 </div></section>
 <style>
-  .prices { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); max-width: 44rem; margin-inline: var(--prose-mx, 0); text-align: left; }
+  .intro { font-weight: var(--heading-weight, 600); margin: 0 0 var(--space-1); font-size: 1.25rem; }
+  .group { margin-top: var(--space-4); }
+  .prices { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: grid; gap: var(--space-2); max-width: 44rem; margin-inline: var(--prose-mx, 0); text-align: left; }
   .prices li { display: flex; justify-content: space-between; gap: var(--space-3); align-items: baseline; }
-  .amount { font: 600 1.4rem var(--font-heading); }
+  .amount { font: var(--heading-weight, 600) 1.4rem var(--font-heading); white-space: nowrap; }
 </style>

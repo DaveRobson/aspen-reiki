@@ -6,7 +6,6 @@ import { withBase } from '../lib-url';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const full = title === 'Home' ? site.name : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const href = (page: string) => withBase(page === 'index' ? '/' : `/${page}`);

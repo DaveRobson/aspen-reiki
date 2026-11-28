@@ -1,0 +1,15 @@
+---
+const { heading, text, source } = Astro.props;
+---
+<section class="section"><div class="wrap">
+  {heading && <h2>{heading}</h2>}
+  <figure>
+    <blockquote>“{text}”</blockquote>
+    {source && <figcaption>— {source}</figcaption>}
+  </figure>
+</div></section>
+<style>
+  figure { margin: var(--space-3) auto 0; max-width: 32rem; padding: var(--space-4); border: 3px dashed var(--accent); border-radius: var(--radius); }
+  blockquote { margin: 0; font: italic 1.6rem/1.35 var(--font-heading); }
+  figcaption { margin-top: var(--space-2); color: var(--muted); }
+</style>

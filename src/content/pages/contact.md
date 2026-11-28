@@ -1,8 +1,7 @@
 ---
 title: Contact
-description: Get in touch with Aspen Reiki in Wimborne, Dorset.
+description: Get in touch with Aspen Reiki for inquiries or appointments. Contact us via email or phone for personalized Reiki experiences.
 sections:
   - type: contact
-    heading: Get in touch
-    intro: A complimentary 30-minute contact session is offered.
+    heading: Contact
 ---

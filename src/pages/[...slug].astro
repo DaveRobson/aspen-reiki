@@ -7,6 +7,7 @@ import ServiceCards from '../components/sections/ServiceCards.astro';
 import PriceList from '../components/sections/PriceList.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import Contact from '../components/sections/Contact.astro';
+import Quote from '../components/sections/Quote.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -25,6 +26,7 @@ const { title, description, sections } = page.data;
       case 'priceList': return <PriceList {...s} />;
       case 'gallery': return <Gallery {...s} />;
       case 'contact': return <Contact {...s} />;
+      case 'quote': return <Quote {...s} />;
     }
   })}
 </Base>

@@ -1,8 +1,9 @@
 [
-  { "id": "reiki", "label": "Reiki", "price": 45, "duration": "90 minutes" },
-  { "id": "crystal-chakra", "label": "Crystal Therapy and Chakra Balancing", "price": 45, "duration": "90 minutes" },
-  { "id": "intro", "label": "Introduction session", "price": 25, "duration": "30 minutes" },
-  { "id": "eft", "label": "Emotional Freedom Technique (EFT)", "price": 50, "duration": "60 minutes" },
-  { "id": "distance-reiki", "label": "Distance Reiki", "price": 40, "duration": "60 minutes" },
-  { "id": "eft-online", "label": "EFT online", "price": 50, "duration": "60 minutes" }
+  {"id": "reiki", "group": "In person sessions", "label": "Reiki", "price": 45, "duration": "90 minutes", "order": 1},
+  {"id": "reiki-intro", "group": "In person sessions", "label": "Reiki introduction session", "price": 25, "duration": "30 minutes", "order": 2},
+  {"id": "crystal-chakra", "group": "In person sessions", "label": "Crystal Therapy and Chakra Balancing", "price": 45, "duration": "90 minutes", "order": 3},
+  {"id": "crystal-chakra-intro", "group": "In person sessions", "label": "Crystal Therapy and Chakra Balancing introduction session", "price": 25, "duration": "30 minutes", "order": 4},
+  {"id": "eft", "group": "In person sessions", "label": "EFT", "price": 50, "duration": "60 minutes", "order": 5},
+  {"id": "distance-reiki", "group": "On line sessions", "label": "Distance Reiki", "price": 40, "duration": "60 minutes", "note": "Begin with a guided meditation, distance Reiki and gentle grounding to end the session. Experience Reiki in the comfort of your own surroundings.", "order": 6},
+  {"id": "eft-online", "group": "On line sessions", "label": "Emotional Freedom Technique", "price": 50, "duration": "60 minutes", "note": "In the comfort of your own surroundings.", "order": 7}
 ]
