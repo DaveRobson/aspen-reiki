@@ -1,6 +1,7 @@
 ---
 import '../theme/global.css';
 import { site } from '../site.config';
+import Image from '../components/Image.astro';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -27,7 +28,7 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap bar">
-      <a class="brand" href="/">{site.name}</a>
+      <a class="brand" href="/"><Image name="logo" widths={[64, 128]} sizes="48px" loading="eager" /><span>{site.name}<small>{site.tagline}</small></span></a>
       <nav aria-label="Main">
         {site.nav.map((n) => <a href={href(n.page)} aria-current={href(n.page) === current ? 'page' : undefined}>{n.label}</a>)}
       </nav>
@@ -40,7 +41,9 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
 </html>
 <style is:global>
   .bar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); justify-content: space-between; align-items: center; padding-block: var(--space-2); }
-  .brand { font: 600 1.4rem var(--font-heading); text-decoration: none; color: var(--text); }
+  .brand { display: flex; align-items: center; gap: var(--space-2); font: 600 1.4rem/1.1 var(--font-heading); text-decoration: none; color: var(--text); }
+  .brand img { width: 3rem; height: 3rem; object-fit: contain; border-radius: 50%; background: #fff; }
+  .brand small { display: block; font: 400 .8rem var(--font-body); color: var(--muted); }
   .bar nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .bar nav a { color: var(--text); text-decoration: none; padding-block: .4rem; }
   .bar nav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }

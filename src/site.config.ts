@@ -4,8 +4,9 @@
 export const site = {
   name: 'Aspen Reiki',
   url: 'https://www.aspenreiki.co.uk',
-  tagline: 'Reiki and crystal therapy in Wimborne, Dorset',
-  description: 'Reiki, crystal therapy, chakra balancing and EFT in Wimborne, Dorset.',
+  tagline: 'Holistic Therapies',
+  owner: 'Kay Spears',
+  description: 'Reiki, crystal therapy, chakra balancing and Emotional Freedom Technique (tapping) with Kay Spears in Wimborne, Dorset.',
   locale: 'en-GB',
 
   /** Which look to use: 'woodland' | 'quiet-light' | 'golden-hour' (src/theme/presets) */
@@ -34,12 +35,13 @@ export const site = {
    * never by path. Alt text lives here so every image has one.
    */
   images: {
-    hero: { file: 'forest-path.jpg', alt: 'A forest path covered in yellow autumn leaves' },
-    lights: { file: 'string-lights.jpg', alt: 'Hands holding string lights' },
-    crystals: { file: 'crystal-towers.jpg', alt: 'Towers of crystals' },
-    letItGo: { file: 'let-it-go.jpg', alt: 'Scrabble tiles spelling LET IT GO' },
-    bowl: { file: 'crystal-bowl.jpg', alt: 'A wooden bowl of crystals' },
-    // portrait: { file: 'kay.jpg', alt: 'Kay, founder of Aspen Reiki' },  // still needed
+    hero: { file: 'forest-path.webp', alt: 'Pathway through a forest of tall trees with vibrant yellow autumn leaves, creating a tunnel effect' },
+    logo: { file: 'aspen-tree.webp', alt: 'Aspen Reiki' },
+    lights: { file: 'string-lights.webp', alt: 'Hands holding string lights against a blue sky background' },
+    crystals: { file: 'crystal-towers.webp', alt: 'Various polished crystal towers in different colours and sizes arranged on a surface' },
+    letItGo: { file: 'let-it-go.webp', alt: "Scrabble tiles spelling 'LET IT GO'" },
+    bowl: { file: 'crystal-bowl.webp', alt: 'Wooden bowl with clear crystals surrounded by green leaves' },
+    // portrait: { file: 'kay.webp', alt: 'Kay, founder of Aspen Reiki' },  // still needed
   },
 } as const;
 

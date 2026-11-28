@@ -1,5 +1,5 @@
 ---
-title: Workshops
+title: Reiki and Crystal Workshops
 summary: Reiki training and refreshers, and an introduction to crystals.
 order: 4
 image: bowl

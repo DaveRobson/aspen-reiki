@@ -18,5 +18,5 @@ img { max-width: 100%; height: auto; display: block; }
 .button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); }
-.card img { border-radius: calc(var(--radius) - 4px); margin-bottom: var(--space-2); }
+.card img { border-radius: calc(var(--radius) - 4px); margin-bottom: var(--space-2); aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: var(--space-2); top: var(--space-2); background: var(--surface); padding: .5rem 1rem; z-index: 10; }
