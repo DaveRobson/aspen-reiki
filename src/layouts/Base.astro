@@ -34,9 +34,9 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="wrap foot muted">
+    <footer class="foot"><div class="wrap">
       <p>{site.name} · {site.contact.location} · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · {site.contact.phone}</p>
-    </footer>
+    </div></footer>
   </body>
 </html>
 <style is:global>
@@ -47,5 +47,6 @@ const href = (page: string) => (page === 'index' ? '/' : `/${page}`);
   .bar nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .bar nav a { color: var(--text); text-decoration: none; padding-block: .4rem; }
   .bar nav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
-  .foot { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .foot { padding-block: var(--space-4); border-top: 1px solid var(--line); background: var(--footer-bg, transparent); color: var(--footer-text, var(--muted)); text-align: var(--align, left); }
+  .foot a { color: inherit; }
 </style>

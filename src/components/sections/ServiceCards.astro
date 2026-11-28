@@ -10,7 +10,7 @@ const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: (awa
   {intro && <p class="muted prose">{intro}</p>}
   <div class="grid">
     {rendered.map(({ data, Content }) => (
-      <article class="card">
+      <article class="card" style="text-align:left">
         {data.image && <Image name={data.image} sizes="(min-width: 40rem) 20rem, 100vw" />}
         <h3>{data.title}</h3>
         <p><strong>{data.summary}</strong></p>

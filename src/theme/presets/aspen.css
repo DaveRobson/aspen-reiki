@@ -1,0 +1,13 @@
+/* Aspen — the look of the original Squarespace site (default).
+   Cream page, pale yellow panels, lime bands, dark olive text and footer. */
+:root[data-theme='aspen'] {
+  --bg: #feffe9; --surface: #fffdc1; --band: #dfe777;
+  --text: #2e3105; --muted: #555a1c;
+  --accent: #2e3105; --accent-contrast: #dfe777; --line: #b8bc7f;
+  --font-body: 'Almarai', system-ui, sans-serif;
+  --font-heading: 'Libre Baskerville', Georgia, serif;
+  --heading-weight: 400; --heading-ls: -0.02em;
+  --align: center; --prose-mx: auto;
+  --footer-bg: #2e3105; --footer-text: #dfe777;
+  --hero-overlay: rgba(46, 49, 5, .35);
+}

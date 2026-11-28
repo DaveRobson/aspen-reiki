@@ -9,8 +9,8 @@ export const site = {
   description: 'Reiki, crystal therapy, chakra balancing and Emotional Freedom Technique (tapping) with Kay Spears in Wimborne, Dorset.',
   locale: 'en-GB',
 
-  /** Which look to use: 'woodland' | 'quiet-light' | 'golden-hour' (src/theme/presets) */
-  theme: 'woodland',
+  /** Which look to use: 'aspen' (original site) | 'woodland' | 'quiet-light' | 'golden-hour' (src/theme/presets) */
+  theme: 'aspen',
 
   contact: {
     email: 'mail@aspenreiki.co.uk',

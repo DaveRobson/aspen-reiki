@@ -9,7 +9,7 @@ Static Astro site for Aspen Reiki (Kay), published to GitHub Pages. Pushing to `
 | A therapy's wording | `src/content/therapies/*.md` |
 | Page wording or which sections a page has | `src/content/pages/*.md` (frontmatter `sections`, body text) |
 | Phone, email, location, nav, site name | `src/site.config.ts` |
-| Look and feel | `theme` in `src/site.config.ts` (`woodland`, `quiet-light`, `golden-hour`); colours and fonts in `src/theme/presets/` |
+| Look and feel | `theme` in `src/site.config.ts` (`aspen` is the current default and matches the original site; also `woodland`, `quiet-light`, `golden-hour`); colours and fonts in `src/theme/presets/` |
 | A photo | add file to `src/assets/images/`, then update `images` in `src/site.config.ts` (alt text is required) |
 | Contact form | `form.endpoint` in `src/site.config.ts` (empty = no form) |
 
